@@ -535,6 +535,72 @@ footer a:hover{color:#fff}
   .gl-next{margin-left:62px}
 }
 
+
+/* ===== Contact: chat + direct lines ===== */
+.ct-head{margin-bottom:32px}
+.ct-title{font-size:clamp(34px,4.4vw,68px);max-width:16ch}
+@media (max-width:520px){.rs-t{display:none}.chat-reset{padding:7px 11px;font-size:13px}.chat-top .mono{font-size:9.5px}}
+.ct-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:stretch}
+.chat{display:flex;flex-direction:column;height:620px;border-radius:26px;overflow:hidden}
+.chat-top{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--border);background:rgba(5,6,11,.4)}
+.chat-av{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:13px;background:var(--grad);color:#05060B;position:relative}
+.chat-av::after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2.5px #0B0D1C}
+.chat-top b{display:block;font-size:15px}
+.chat-top .mono{font-size:10.5px;color:var(--green)}
+.chat-reset{margin-left:auto;font-size:11px;color:var(--muted);padding:7px 12px;border:1px solid var(--border);border-radius:999px;transition:color .25s,border-color .25s}
+.chat-reset:hover{color:#fff;border-color:var(--border-2)}
+.chat-log{flex:1;overflow-y:auto;padding:22px 18px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.msg{max-width:82%;padding:11px 15px;border-radius:18px;font-size:15px;line-height:1.5;animation:msgin .4s cubic-bezier(.2,.8,.1,1);word-break:break-word}
+@keyframes msgin{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.msg.bot{align-self:flex-start;background:rgba(255,255,255,.06);border:1px solid var(--border);border-bottom-left-radius:6px}
+.msg.me{align-self:flex-end;background:var(--grad);color:#05060B;font-weight:500;border-bottom-right-radius:6px}
+.msg a{text-decoration:underline}
+.msg.bot:has(.sum){max-width:94%}
+.dots{display:inline-flex;gap:4px;padding:5px 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:tdot 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-4px)}}
+.chat-quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px}
+.chat-quick:not(:empty){padding-bottom:12px}
+.chat-quick button{font-size:13.5px;padding:8px 14px;border-radius:999px;border:1px solid rgba(139,92,246,.55);background:rgba(139,92,246,.12);color:#fff;transition:background .25s,transform .25s;animation:msgin .4s cubic-bezier(.2,.8,.1,1) backwards}
+.chat-quick button:nth-child(2){animation-delay:.06s}.chat-quick button:nth-child(3){animation-delay:.12s}.chat-quick button:nth-child(4){animation-delay:.18s}
+.chat-quick button:hover{background:rgba(139,92,246,.28);transform:translateY(-2px)}
+.chat-input{display:flex;gap:10px;align-items:flex-end;padding:14px;border-top:1px solid var(--border);background:rgba(5,6,11,.4)}
+.chat-input textarea{flex:1;resize:none;height:46px;min-height:0;font:inherit;font-size:15px;color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;padding:12px 14px;max-height:120px;line-height:1.45;transition:border-color .25s}
+.chat-input textarea:focus{outline:none;border-color:var(--violet)}
+.chat-input textarea:disabled{opacity:.45}
+.chat-send{width:46px;height:46px;flex:none;border-radius:50%;background:var(--grad);color:#05060B;display:grid;place-items:center;transition:transform .25s}
+.chat-send:hover{transform:scale(1.08) rotate(-10deg)}
+.chat-send svg{width:18px;height:18px}
+.sum{display:flex;flex-direction:column;gap:10px}
+.sum .mono{font-size:10.5px;color:var(--cyan)}
+.sum dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14px}
+.sum dt{color:var(--muted)}
+.sum-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.lines{display:flex;flex-direction:column;gap:16px}
+.line-mail{border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.lm-addr{font-family:var(--display);font-weight:700;font-size:clamp(20px,2vw,28px);letter-spacing:-.02em;word-break:break-all;line-height:1.15;transition:color .25s}
+.lm-addr:hover{color:var(--cyan)}
+.lm-act{display:flex;gap:8px;flex-wrap:wrap}
+.line-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ltile{position:relative;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:4px;min-height:128px;transition:transform .3s,border-color .3s}
+.ltile:hover{transform:translateY(-4px);border-color:rgba(139,92,246,.5)}
+.ltile svg{width:22px;height:22px;color:var(--cyan);margin-bottom:auto}
+.ltile b{font-size:16px;margin-top:14px}
+.ltile .mono{font-size:10.5px}
+.ltile .arr{position:absolute;top:18px;right:18px;color:var(--muted);transition:transform .3s,color .3s}
+.ltile:hover .arr{transform:translate(3px,-3px);color:#fff}
+.ltime{border-radius:20px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:end}
+.ltime .mono{font-size:10.5px}
+.ltime b{display:block;font-size:14.5px;margin-top:6px}
+.ltime #ist{font-family:var(--display);font-size:28px;font-weight:800;line-height:1}
+.ltime .ok{color:var(--green);display:flex;gap:8px;align-items:center}
+.ltime .ok i{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none;animation:pulse 2s infinite}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:999}
+@media (max-width:980px){.ct-grid{grid-template-columns:1fr}.chat{height:560px}}
+@media (max-width:420px){.line-row{grid-template-columns:1fr}.ltime{grid-template-columns:1fr;gap:14px}.msg{max-width:90%}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .hero h1 .ch{transform:none}
@@ -758,30 +824,47 @@ footer a:hover{color:#fff}
 <!-- ============ CONTACT ============ -->
 <section id="contact" data-shape="text">
   <div class="wrap">
-    <div class="glass contact-card spot reveal">
-      <div>
-        <div class="sec-label mono"><b>06</b> Contact</div>
-        <h2>Got a problem<br><span class="grad">worth solving?</span></h2>
-        <p class="lead">Internships, research ideas, project walkthroughs, or a serious opportunity. Email is fastest, and I'll reply quickly.</p>
-        <a class="mail" href="mailto:vinay11012006@gmail.com">vinay11012006@gmail.com
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
-        <div class="socials">
-          <button class="soc magnetic" type="button" data-copy="vinay11012006@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>Copy email</button>
-          <a class="soc magnetic" href="https://www.linkedin.com/in/vinay-kalacharla-2243252b9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.84 0-2.12 1.43-2.12 2.9V21H9z"/></svg>LinkedIn</a>
-          <a class="soc magnetic" href="https://github.com/Vinaykalacharla" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg>GitHub</a>
-          <a class="soc magnetic" href="tel:+916302286855"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>+91 63022 86855</a>
+    <div class="ct-head reveal">
+      <div class="sec-label mono"><b>06</b> Contact</div>
+      <h2 class="sec-title ct-title">Got a problem <span class="grad">worth solving?</span></h2>
+    </div>
+    <div class="ct-grid">
+      <div class="chat glass reveal" id="chat">
+        <div class="chat-top">
+          <span class="chat-av" aria-hidden="true">VK</span>
+          <div><b>Message Vinay</b><span class="mono">Online · replies by email</span></div>
+          <button class="chat-reset mono" id="chat-reset" type="button" aria-label="Restart conversation">↻<span class="rs-t"> Restart</span></button>
+        </div>
+        <div class="chat-log" id="chat-log" aria-live="polite" data-lenis-prevent></div>
+        <div class="chat-quick" id="chat-quick"></div>
+        <form class="chat-input" id="chat-form">
+          <label class="sr-only" for="chat-in">Your reply</label>
+          <textarea id="chat-in" rows="1" placeholder="Type your answer…" autocomplete="off"></textarea>
+          <button type="submit" class="chat-send" aria-label="Send reply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+        <noscript><p style="padding:20px">Email me at <a href="mailto:vinay11012006@gmail.com">vinay11012006@gmail.com</a></p></noscript>
+      </div>
+
+      <div class="lines">
+        <div class="line-mail glass spot reveal">
+          <span class="mono muted">Email · fastest way</span>
+          <a class="lm-addr" href="mailto:vinay11012006@gmail.com">vinay11012006<span class="grad">@</span>gmail.com</a>
+          <div class="lm-act">
+            <button class="soc magnetic" type="button" data-copy="vinay11012006@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>Copy</button>
+            <a class="soc magnetic" href="mailto:vinay11012006@gmail.com">Open mail app <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
+          </div>
+        </div>
+        <div class="line-row">
+          <a class="ltile glass spot reveal" href="https://www.linkedin.com/in/vinay-kalacharla-2243252b9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.84 0-2.12 1.43-2.12 2.9V21H9z"/></svg><b>LinkedIn</b><span class="mono muted">Connect</span><span class="arr" aria-hidden="true">↗</span></a>
+          <a class="ltile glass spot reveal" href="https://github.com/Vinaykalacharla" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg><b>GitHub</b><span class="mono muted">See the code</span><span class="arr" aria-hidden="true">↗</span></a>
+          <a class="ltile glass spot reveal" href="tel:+916302286855"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><b>Phone</b><span class="mono muted">+91 63022 86855</span><span class="arr" aria-hidden="true">↗</span></a>
+          <a class="ltile glass spot reveal" href="Kalacharla-Vinay-Resume.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3"/></svg><b>Résumé</b><span class="mono muted">PDF download</span><span class="arr" aria-hidden="true">↓</span></a>
+        </div>
+        <div class="ltime glass reveal">
+          <div><span class="mono muted">Local time · India</span><b id="ist">--:--</b></div>
+          <div><span class="mono muted">Status</span><b class="ok"><i></i>Open to internships &amp; collaborations</b></div>
         </div>
       </div>
-      <form id="contact-form" action="https://formspree.io/f/xgvzgdbz" method="POST">
-        <div class="f"><input id="f-name" name="name" placeholder=" " required autocomplete="name"><label for="f-name">Your name</label></div>
-        <div class="f"><input id="f-email" name="email" type="email" placeholder=" " required autocomplete="email"><label for="f-email">Your email</label></div>
-        <div class="f"><textarea id="f-msg" name="message" placeholder=" " required></textarea><label for="f-msg">What would you like to build?</label></div>
-        <div class="form-foot">
-          <button class="btn btn-primary magnetic" type="submit">Send message
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12L12 4M6 4h6v6"/></svg></button>
-          <span id="form-status" role="status"></span>
-        </div>
-      </form>
     </div>
   </div>
 </section>
@@ -1184,12 +1267,67 @@ $$('[data-count]').forEach(el=>reduce?el.textContent=el.dataset.count:co.observe
 
 /* ---------- misc ---------- */
 $('#yr').textContent=new Date().getFullYear();
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800);}
+let tt;window.toast=toast;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800);}
 $$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);toast('Email copied to clipboard');}catch(e){location.href='mailto:'+b.dataset.copy;}}));
-const form=$('#contact-form'),fs=$('#form-status');
-form.addEventListener('submit',async e=>{e.preventDefault();fs.textContent='Sending…';
-  try{const r=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(!r.ok)throw 0;form.reset();fs.textContent='Message received. I\'ll reply soon.';toast('Message sent');}
-  catch(err){fs.innerHTML='Couldn\'t send. Email <a href="mailto:vinay11012006@gmail.com" style="text-decoration:underline">vinay11012006@gmail.com</a>';}});
+/* ---------- contact: chat ---------- */
+(function(){
+  const log=$('#chat-log'),quick=$('#chat-quick'),cf=$('#chat-form'),cin=$('#chat-in'),chatEl=$('#chat');
+  if(!log)return;
+  const ENDPOINT='https://formspree.io/f/xgvzgdbz',MAIL='vinay11012006@gmail.com';
+  const TOPICS=['Internship / job opportunity','Freelance project','Collaboration / research','Just saying hi 👋'];
+  const e2=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  let d={},step=0,busy=false,touched=false,started=false,run=0;
+  const scroll=()=>{log.scrollTop=log.scrollHeight;};
+  function bubble(html,who){const m=document.createElement('div');m.className='msg '+who;m.innerHTML=html;log.appendChild(m);scroll();return m;}
+  function say(html,ms){const id=run;return new Promise(res=>{busy=true;const t=bubble('<span class="dots" aria-label="typing"><i></i><i></i><i></i></span>','bot');
+    setTimeout(()=>{if(id!==run){t.remove();return;}t.innerHTML=html;scroll();busy=false;res();},reduce?60:(ms||650+Math.min(900,html.length*8)));});}
+  function chips(list){quick.innerHTML=list.map(o=>`<button type="button">${e2(o)}</button>`).join('');}
+  function input(ph,on){cin.placeholder=ph;cin.disabled=!on;if(on&&touched)cin.focus({preventScroll:true});}
+  async function ask(){
+    if(step===0){await say('Hey 👋 I\'ll help you get a message straight to Vinay\'s inbox.',600);await say('First things first, what\'s your name?');input('Your name',true);}
+    else if(step===1){await say(`Nice to meet you, <b>${e2(d.name)}</b>! What brings you here?`);chips(TOPICS);input('Pick one above, or type your own',true);}
+    else if(step===2){await say('Love it. What\'s the best email to reach you?');input('you@company.com',true);}
+    else if(step===3){await say('Last one: tell me a bit about it. What\'s on your mind?');input('Your message · Shift+Enter for a new line',true);}
+    else if(step===4){input('Review your message above ↑',false);
+      await say(`<div class="sum"><span class="mono">Ready to send</span><dl><dt>Name</dt><dd>${e2(d.name)}</dd><dt>Email</dt><dd>${e2(d.email)}</dd><dt>About</dt><dd>${e2(d.topic)}</dd><dt>Message</dt><dd>${e2(d.msg).replace(/\n/g,'<br>')}</dd></dl>
+        <div class="sum-act"><button class="btn btn-primary btn-sm" type="button" data-act="send">Send it 🚀</button><button class="btn btn-ghost btn-sm" type="button" data-act="restart">Start over</button></div></div>`,500);}
+  }
+  function answer(v){v=v.trim();if(!v||busy||step>3)return;
+    bubble(e2(v).replace(/\n/g,'<br>'),'me');cin.value='';fit();quick.innerHTML='';
+    if(step===2&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){say('Hmm, that doesn\'t look like an email address. Mind checking it?');return;}
+    if(step===0)d.name=v.slice(0,80);else if(step===1)d.topic=v.slice(0,120);else if(step===2)d.email=v;else d.msg=v.slice(0,4000);
+    step++;ask();}
+  async function send(btns){btns.forEach(b=>b.disabled=true);
+    const fd=new FormData();fd.append('name',d.name);fd.append('email',d.email);fd.append('topic',d.topic);fd.append('message',d.msg);fd.append('_subject',`Portfolio: ${d.topic} — ${d.name}`);
+    const typing=bubble('<span class="dots" aria-label="sending"><i></i><i></i><i></i></span>','bot');
+    try{const r=await fetch(ENDPOINT,{method:'POST',body:fd,headers:{Accept:'application/json'}});if(!r.ok)throw 0;
+      typing.remove();step=5;await say(`Sent! ✅ Vinay will get back to you at <b>${e2(d.email)}</b>.`,400);await say('Thanks for reaching out, '+e2(d.name.split(' ')[0])+'. Have a great day! 🚀',700);
+      confetti();if(window.toast)toast('Message sent');}
+    catch(err){typing.remove();btns.forEach(b=>b.disabled=false);await say(`Something went wrong on my end. You can email Vinay directly at <a href="mailto:${MAIL}">${MAIL}</a>.`,300);}}
+  function restart(){run++;busy=false;log.innerHTML='';quick.innerHTML='';d={};step=0;ask();}
+  log.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;if(b.dataset.act==='send')send([...log.querySelectorAll('.sum-act button')]);else restart();});
+  quick.addEventListener('click',e=>{const b=e.target.closest('button');if(b)answer(b.textContent);});
+  cf.addEventListener('submit',e=>{e.preventDefault();answer(cin.value);});
+  cin.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();answer(cin.value);}});
+  function fit(){if(!cin.value){cin.style.height='';return;}cin.style.height='auto';cin.style.height=Math.min(120,Math.max(46,cin.scrollHeight))+'px';}
+  cin.addEventListener('input',fit);
+  $('#chat-reset').addEventListener('click',restart);
+  input('Type your answer…',false);
+  let io=null;
+  function start(){if(started)return;started=true;if(io)io.disconnect();ask();}
+  chatEl.addEventListener('pointerdown',()=>{touched=true;start();},{once:true});
+  if('IntersectionObserver' in window){io=new IntersectionObserver(es=>{if(es[0].isIntersecting)start();},{threshold:.3});io.observe(chatEl);}else start();
+
+  function confetti(){if(reduce)return;const c=document.createElement('canvas');c.id='confetti';document.body.appendChild(c);
+    const x=c.getContext('2d'),dpr=Math.min(devicePixelRatio,2);c.width=innerWidth*dpr;c.height=innerHeight*dpr;x.scale(dpr,dpr);
+    const r=chatEl.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height*.6,COL=['#22D3EE','#8B5CF6','#F472B6','#34D399','#FBBF24','#ffffff'];
+    const P=Array.from({length:170},()=>{const a=-Math.PI/2+(Math.random()-.5)*2.2,v=7+Math.random()*9;return{x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:5+Math.random()*6,h:3+Math.random()*4,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:COL[Math.random()*COL.length|0]};});
+    const t0=performance.now();(function f(t){const k=(t-t0)/2600;x.clearRect(0,0,innerWidth,innerHeight);
+      for(const p of P){p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=Math.max(0,1-k);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();}
+      if(k<1)requestAnimationFrame(f);else c.remove();})(t0);}
+})();
+/* ---------- contact: India clock ---------- */
+(function(){const el=$('#ist');if(!el)return;const f=()=>{try{el.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'}).format(new Date())+' IST';}catch(e){}};f();setInterval(f,20000);})();
 })();
 </script>
 
@@ -1258,7 +1396,7 @@ async function makeText(){
   lines.forEach((l,i)=>x.fillText(l,W/2,H/2+(i-(lines.length-1)/2)*(two?250:0)));
   const d=x.getImageData(0,0,W,H).data,pts=[];
   for(let y=0;y<H;y+=3)for(let xx=0;xx<W;xx+=3)if(d[(y*W+xx)*4+3]>128)pts.push(xx,y);
-  const a=new Float32Array(N*3),worldW=two?4.4:10.5,sc=worldW/W;
+  const visW=2*9*Math.tan(25*Math.PI/180)*(innerWidth/innerHeight),a=new Float32Array(N*3),worldW=Math.min(two?4.4:10.5,visW*.86),sc=worldW/W;
   for(let i=0;i<N;i++){const k=Math.floor(Math.random()*(pts.length/2))*2;a[i*3]=(pts[k]-W/2)*sc+gauss()*.015;a[i*3+1]=-(pts[k+1]-H/2)*sc+gauss()*.015;a[i*3+2]=gauss()*.12;}
   textShape=a;
 }
