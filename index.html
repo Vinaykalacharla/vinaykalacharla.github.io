@@ -601,6 +601,79 @@ footer a:hover{color:#fff}
 @media (max-width:980px){.ct-grid{grid-template-columns:1fr}.chat{height:560px}}
 @media (max-width:420px){.line-row{grid-template-columns:1fr}.ltime{grid-template-columns:1fr;gap:14px}.msg{max-width:90%}}
 
+
+/* ===== Badge v2: lanyard + flip + hologram photo ===== */
+@media (min-width:981px){.holo-wrap{top:64px}}
+.lanyard{--swing:0deg;position:relative;display:flex;flex-direction:column;align-items:center;width:min(350px,100%);transform:rotate(var(--swing));transform-origin:50% 0;perspective:1300px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.lanyard.dragging{cursor:grabbing}
+.strap{width:30px;height:120px;border-radius:0 0 4px 4px;overflow:hidden;position:relative;background:linear-gradient(180deg,#5B3FD6,#8B5CF6 40%,#22D3EE);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);
+  -webkit-mask:linear-gradient(transparent,#000 40%);mask:linear-gradient(transparent,#000 40%)}
+.strap span{position:absolute;left:50%;top:0;writing-mode:vertical-rl;transform:translateX(-50%);font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;color:rgba(5,6,11,.65);white-space:nowrap;animation:strapmove 9s linear infinite}
+@keyframes strapmove{to{transform:translate(-50%,-50%)}}
+.clip{position:relative;z-index:3;width:46px;height:24px;margin-top:-2px;border-radius:7px;background:linear-gradient(180deg,#E2E8F0,#94A3B8 55%,#64748B);box-shadow:0 4px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.7)}
+.clip i{position:absolute;left:50%;bottom:-10px;width:14px;height:16px;margin-left:-7px;border:3px solid #94A3B8;border-top:0;border-radius:0 0 8px 8px}
+.holo{width:100%!important;margin-top:4px;animation:none!important;cursor:inherit}
+.holo:focus-visible{outline:2px solid var(--cyan);outline-offset:6px;border-radius:26px}
+.holo-flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,1.25,.4,1)}
+.holo.flipped .holo-flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:preserve-3d}
+.face.back{transform:rotateY(180deg)}
+.slot{position:absolute;top:9px;left:50%;width:46px;height:7px;margin-left:-23px;border-radius:4px;background:#05060B;box-shadow:inset 0 1px 2px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);z-index:2}
+.holo-top{padding-top:8px}
+/* hologram photo */
+.holo-photo img{transition:filter .7s ease}
+.holo-photo>img:first-child{filter:grayscale(1) contrast(1.25) brightness(1.2)}
+.holo-photo .ht{position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(34,211,238,.55),rgba(139,92,246,.55));mix-blend-mode:color;transition:clip-path .9s cubic-bezier(.6,0,.2,1)}
+.holo-photo::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#05060B;
+  -webkit-mask:radial-gradient(circle,transparent 1.5px,#000 2.1px) 0 0/4px 4px;mask:radial-gradient(circle,transparent 1.5px,#000 2.1px) 0 0/4px 4px;opacity:.5;clip-path:inset(0 0 0 0);transition:clip-path .9s cubic-bezier(.6,0,.2,1)}
+.holo-photo .ht{clip-path:inset(0 0 0 0)}
+.holo-photo .scan{z-index:2}
+.holo-photo .scan::after{animation:scanl 3.8s linear infinite}
+.holo-photo .ph-tag{position:absolute;left:8px;bottom:8px;z-index:3;font-size:9px;letter-spacing:.12em;color:#22D3EE;background:rgba(5,6,11,.75);padding:3px 7px;border-radius:5px;text-shadow:0 0 8px rgba(34,211,238,.8);transition:opacity .4s}
+.holo-photo .ph-tag{animation:tagblink 1.6s steps(1) infinite}
+@keyframes tagblink{50%{opacity:.35}}
+.holo-photo.decoded>img:first-child{filter:none}
+.holo-photo.decoded::before,.holo-photo.decoded .ht{clip-path:inset(100% 0 0 0)}
+.holo-photo.decoded .ph-tag{opacity:0;animation:none}
+.holo-photo.decoded .scan::after{animation:scanonce .9s cubic-bezier(.6,0,.2,1) 1}
+@keyframes scanonce{from{top:-30%}to{top:100%}}
+.holo-photo .gl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;opacity:0;mix-blend-mode:screen;pointer-events:none;z-index:1}
+.holo-photo .gl.r{filter:grayscale(1) sepia(1) saturate(6) hue-rotate(-50deg)}
+.holo-photo .gl.c{filter:grayscale(1) sepia(1) saturate(6) hue-rotate(150deg)}
+.holo-photo.glitch .gl{opacity:.75;animation:gslice .32s steps(2) 1}
+.holo-photo.glitch .gl.r{transform:translate(-5px,1px)}
+.holo-photo.glitch .gl.c{transform:translate(5px,-1px);animation-delay:.04s}
+@keyframes gslice{0%{clip-path:inset(12% 0 64% 0)}25%{clip-path:inset(58% 0 22% 0)}50%{clip-path:inset(30% 0 46% 0)}75%{clip-path:inset(76% 0 4% 0)}100%{clip-path:inset(4% 0 82% 0)}}
+/* back face */
+.back-in{background:radial-gradient(120% 80% at 0% 100%,rgba(139,92,246,.22),transparent 60%),radial-gradient(90% 70% at 100% 0%,rgba(34,211,238,.14),transparent 60%),linear-gradient(165deg,rgba(24,26,48,.97),rgba(8,9,18,.98))!important;
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 2px,transparent 2px 9px),radial-gradient(120% 80% at 0% 100%,rgba(139,92,246,.22),transparent 60%),linear-gradient(165deg,rgba(24,26,48,.97),rgba(8,9,18,.98))!important}
+.stamps{position:relative;flex:1;min-height:0;margin:10px 0 6px}
+.stamp{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 12px;border:2.5px solid currentColor;border-radius:10px;font-family:var(--display);line-height:1;opacity:0;transform:scale(1.8) rotate(var(--r));mix-blend-mode:screen;
+  -webkit-mask:radial-gradient(circle at 30% 40%,#000 55%,rgba(0,0,0,.55) 75%,#000 90%);mask:radial-gradient(circle at 30% 40%,#000 55%,rgba(0,0,0,.55) 75%,#000 90%)}
+.stamp b{font-size:19px;font-weight:800;letter-spacing:.06em}
+.stamp small{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;margin-top:5px}
+.stamp::after{content:"";position:absolute;inset:3px;border:1px dashed currentColor;border-radius:7px;opacity:.6}
+.stamp.s1{color:#22D3EE;--r:-9deg;left:2%;top:4%}
+.stamp.s2{color:#E2E8F0;--r:7deg;right:2%;top:10%;border-radius:50%;width:112px;height:112px;padding:0}
+.stamp.s2::after{border-radius:50%}
+.stamp.s2 b{font-size:15px;letter-spacing:.03em}.stamp.s2 small{font-size:7.5px;max-width:84px}
+.stamp.s3{color:#F472B6;--r:-4deg;left:8%;top:50%}
+.stamp.s4{color:#FBBF24;--r:12deg;right:8%;top:62%}
+.holo.flipped .stamp{animation:stampin .45s cubic-bezier(.3,1.6,.5,1) forwards}
+.holo.flipped .stamp.s1{animation-delay:.55s}.holo.flipped .stamp.s2{animation-delay:.8s}.holo.flipped .stamp.s3{animation-delay:1.05s}.holo.flipped .stamp.s4{animation-delay:1.3s}
+@keyframes stampin{to{opacity:.92;transform:scale(1) rotate(var(--r))}}
+.back-row{display:flex;align-items:center;gap:14px;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--border)}
+.qr{width:74px;height:74px;flex:none;border-radius:8px;background:#EDEEF5;padding:5px;display:grid;place-items:center}
+.qr img,.qr canvas{width:100%!important;height:100%!important;image-rendering:pixelated}
+.qr-txt{display:flex;flex-direction:column;gap:2px}
+.qr-txt .mono{font-size:9.5px}
+.qr-txt b{font-family:var(--display);font-size:20px;font-weight:800;letter-spacing:-.01em}
+.sig{margin-top:12px;font-family:'Brush Script MT','Segoe Script','Snell Roundhand',cursive;font-size:26px;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;transform:rotate(-3deg);transform-origin:left}
+.mrz{margin-top:10px;font-size:9.5px;letter-spacing:.08em;line-height:1.5;color:var(--muted);text-transform:none;word-break:break-all}
+.holo-hint .hint-touch{display:none}
+@media (pointer:coarse){.holo-hint{display:block!important}.holo-hint .hint-fine{display:none}.holo-hint .hint-touch{display:inline}}
+@media (prefers-reduced-motion:reduce){.holo-flip{transition:none}.stamp{opacity:.92;transform:rotate(var(--r))}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .hero h1 .ch{transform:none}
@@ -678,25 +751,60 @@ footer a:hover{color:#fff}
 <section id="about" data-shape="helix">
   <div class="wrap about2">
     <div class="holo-wrap reveal">
-      <div class="holo" id="holo">
-        <div class="holo-border" aria-hidden="true"></div>
-        <div class="holo-in">
-          <div class="holo-top mono"><span>ID · VK-2026</span><span class="live"><i></i>Active</span></div>
-          <div class="holo-photo"><img src="https://i.ibb.co/wf9gCXq/Whats-App-Image-2026-05-02-at-12-40-20-PM.jpg" onerror="this.onerror=null;this.src='https://i.ibb.co/YDRzjM9/PROFILE.jpg'" alt="Portrait of Kalacharla Vinay" loading="lazy" width="400" height="480"><span class="scan" aria-hidden="true"></span></div>
-          <div class="holo-name">Kalacharla Vinay</div>
-          <div class="holo-role mono">AI / ML Engineer</div>
-          <dl class="holo-grid">
-            <div><dt class="mono">Current</dt><dd>Cluco · Intern</dd></div>
-            <div><dt class="mono">Degree</dt><dd>B.Tech AI &amp; ML</dd></div>
-            <div><dt class="mono">Medal</dt><dd>NPTEL IoT · Silver</dd></div>
-            <div><dt class="mono">Next</dt><dd>Amazon SS ’26</dd></div>
-          </dl>
-          <div class="holo-foot"><span class="bars" aria-hidden="true"></span><span class="mono">vinayk.in</span></div>
+      <div class="lanyard" id="lanyard">
+        <div class="strap" aria-hidden="true"><span>VINAYK.IN ✦ VINAYK.IN ✦ VINAYK.IN ✦ VINAYK.IN ✦</span></div>
+        <div class="clip" aria-hidden="true"><i></i></div>
+        <div class="holo" id="holo" tabindex="0" role="button" aria-pressed="false" aria-label="ID badge of Vinay Kalacharla. Press to flip the card.">
+          <div class="holo-flip">
+            <div class="face front">
+              <div class="holo-border" aria-hidden="true"></div>
+              <div class="holo-in">
+                <span class="slot" aria-hidden="true"></span>
+                <div class="holo-top mono"><span>ID · VK-2026</span><span class="live"><i></i>Active</span></div>
+                <div class="holo-photo" id="holo-photo">
+                  <img src="https://i.ibb.co/wf9gCXq/Whats-App-Image-2026-05-02-at-12-40-20-PM.jpg" alt="Portrait of Vinay Kalacharla" loading="lazy" width="400" height="480" onerror="this.onerror=null;this.src='https://i.ibb.co/YDRzjM9/PROFILE.jpg'">
+                  <img class="gl r" src="https://i.ibb.co/wf9gCXq/Whats-App-Image-2026-05-02-at-12-40-20-PM.jpg" alt="" aria-hidden="true" loading="lazy" onerror="this.onerror=null;this.src='https://i.ibb.co/YDRzjM9/PROFILE.jpg'">
+                  <img class="gl c" src="https://i.ibb.co/wf9gCXq/Whats-App-Image-2026-05-02-at-12-40-20-PM.jpg" alt="" aria-hidden="true" loading="lazy" onerror="this.onerror=null;this.src='https://i.ibb.co/YDRzjM9/PROFILE.jpg'">
+                  <span class="ht" aria-hidden="true"></span>
+                  <span class="scan" aria-hidden="true"></span>
+                  <span class="ph-tag mono" aria-hidden="true">● REC · HOVER TO DECODE</span>
+                </div>
+                <div class="holo-name">Kalacharla Vinay</div>
+                <div class="holo-role mono">AI / ML Engineer</div>
+                <dl class="holo-grid">
+                  <div><dt class="mono">Current</dt><dd>Cluco · Intern</dd></div>
+                  <div><dt class="mono">Degree</dt><dd>B.Tech AI &amp; ML</dd></div>
+                  <div><dt class="mono">Medal</dt><dd>NPTEL IoT · Silver</dd></div>
+                  <div><dt class="mono">Next</dt><dd>Amazon SS ’26</dd></div>
+                </dl>
+                <div class="holo-foot"><span class="bars" aria-hidden="true"></span><span class="mono">tap to flip ↻</span></div>
+              </div>
+              <div class="holo-foil" aria-hidden="true"></div>
+              <div class="holo-glare" aria-hidden="true"></div>
+            </div>
+            <div class="face back" aria-hidden="true">
+              <div class="holo-border" aria-hidden="true"></div>
+              <div class="holo-in back-in">
+                <span class="slot"></span>
+                <div class="holo-top mono"><span>VK-2026 · VISA</span><span style="color:#FBBF24">Access: hire-ready</span></div>
+                <div class="stamps">
+                  <span class="stamp s1"><b>CLUCO</b><small>AI/ML intern · 2026</small></span>
+                  <span class="stamp s2"><b>NPTEL</b><small>IoT silver · 84%</small></span>
+                  <span class="stamp s3"><b>AMAZON</b><small>Summer School ’26</small></span>
+                  <span class="stamp s4"><b>SIH</b><small>Hackathon</small></span>
+                </div>
+                <div class="back-row">
+                  <div class="qr" id="qr"></div>
+                  <div class="qr-txt"><span class="mono muted">Scan to open</span><b>vinayk.in</b><span class="mono muted">on your phone</span></div>
+                </div>
+                <div class="sig">Vinay Kalacharla</div>
+                <div class="mrz mono">P&lt;IND&lt;KALACHARLA&lt;&lt;VINAY&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>AIML&lt;ENGINEER&lt;&lt;VK2026&lt;&lt;CLUCO&lt;&lt;&lt;</div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="holo-foil" aria-hidden="true"></div>
-        <div class="holo-glare" aria-hidden="true"></div>
       </div>
-      <p class="mono muted holo-hint">Hover to tilt the card</p>
+      <p class="mono muted holo-hint"><span class="hint-fine">Drag to swing · Click to flip</span><span class="hint-touch">Tap to flip · Drag to swing</span></p>
     </div>
     <div class="about-right">
       <div class="sec-label mono reveal"><b>01</b> About</div>
@@ -1023,11 +1131,44 @@ function termType(){let ti=0,ci=0,html='';(function step(){if(ti>=TOK.length){te
   const[t,c]=TOK[ti];ci++;term.innerHTML=html+`<span class="${c}">${esc(t.slice(0,ci))}</span><span class="cur"></span>`;
   if(ci>=t.length){html+=`<span class="${c}">${esc(t)}</span>`;ti++;ci=0;}setTimeout(step,c==='p'?18:11);})();}
 if(reduce)termFull();else{term.innerHTML='<span class="cur"></span>';const to=new IntersectionObserver(e=>{if(e[0].isIntersecting){to.disconnect();termType();}},{threshold:.35});to.observe(term);}
-const holo=$('#holo');
-if(fine&&!reduce&&holo){
-  holo.addEventListener('pointermove',e=>{const r=holo.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;holo.classList.add('active');
-    holo.style.setProperty('--ry',((x-.5)*24)+'deg');holo.style.setProperty('--rx',(-(y-.5)*24)+'deg');holo.style.setProperty('--px',(x*100)+'%');holo.style.setProperty('--py',(y*100)+'%');});
-  holo.addEventListener('pointerleave',()=>{holo.style.setProperty('--rx','0deg');holo.style.setProperty('--ry','0deg');setTimeout(()=>holo.classList.remove('active'),400);});
+const holo=$('#holo'),lan=$('#lanyard'),hph=$('#holo-photo');
+if(holo&&lan){
+  /* 3D tilt + foil follow (fine pointers) */
+  let dragging=false;
+  if(fine&&!reduce){
+    holo.addEventListener('pointermove',e=>{if(dragging)return;const r=holo.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;holo.classList.add('active');
+      holo.style.setProperty('--ry',((x-.5)*22)+'deg');holo.style.setProperty('--rx',(-(y-.5)*22)+'deg');holo.style.setProperty('--px',(x*100)+'%');holo.style.setProperty('--py',(y*100)+'%');});
+    holo.addEventListener('pointerleave',()=>{holo.style.setProperty('--rx','0deg');holo.style.setProperty('--ry','0deg');setTimeout(()=>holo.classList.remove('active'),400);});
+  }
+  /* hologram photo: decode on hover / first tap */
+  if(hph){
+    hph.addEventListener('pointerenter',()=>hph.classList.add('decoded'));
+    if(!reduce)setInterval(()=>{if(document.hidden)return;hph.classList.add('glitch');setTimeout(()=>hph.classList.remove('glitch'),340);},4200);
+    if(reduce)hph.classList.add('decoded');
+  }
+  /* flip */
+  let qrDone=false;
+  function makeQR(){if(qrDone)return;qrDone=true;const el=$('#qr');
+    const draw=()=>{try{new QRCode(el,{text:'https://vinayk.in',width:128,height:128,colorDark:'#05060B',colorLight:'#EDEEF5',correctLevel:QRCode.CorrectLevel.M});}catch(e){}};
+    if(window.QRCode)draw();else{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=draw;document.head.appendChild(sc);}}
+  function flip(){const f=!holo.classList.contains('flipped');holo.classList.toggle('flipped',f);holo.setAttribute('aria-pressed',f);
+    holo.querySelector('.face.front').setAttribute('aria-hidden',f);holo.querySelector('.face.back').setAttribute('aria-hidden',!f);
+    if(hph)hph.classList.add('decoded');if(f)makeQR();
+    if(!reduce)kick((Math.random()<.5?-1:1)*9);}
+  holo.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
+  /* lanyard pendulum physics */
+  let ang=0,vel=0,sx=0,sAng=0,moved=false,lastX=0,lastT=0,vis=true,t0=performance.now(),prev=t0;
+  function kick(v){vel+=v*6;}
+  lan.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;dragging=true;moved=false;sx=lastX=e.clientX;sAng=ang;lastT=performance.now();lan.classList.add('dragging');try{lan.setPointerCapture(e.pointerId);}catch(_){}});
+  lan.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-sx;if(Math.abs(dx)>5)moved=true;if(!moved)return;
+    const now=performance.now(),na=Math.max(-50,Math.min(50,sAng+dx*.22));vel=(na-ang)/Math.max(.008,(now-lastT)/1000);ang=na;lastT=now;});
+  const end=()=>{if(!dragging)return;dragging=false;lan.classList.remove('dragging');if(!moved)flip();};
+  lan.addEventListener('pointerup',end);lan.addEventListener('pointercancel',()=>{dragging=false;lan.classList.remove('dragging');});
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;}).observe(lan);
+  function step(now){requestAnimationFrame(step);const dt=Math.min(.033,(now-prev)/1000);prev=now;if(!vis||document.hidden)return;
+    if(!dragging){const target=Math.sin((now-t0)/1000*.9)*2.2;const acc=-38*(ang-target)-2.6*vel;vel+=acc*dt;ang+=vel*dt;ang=Math.max(-60,Math.min(60,ang));}
+    lan.style.setProperty('--swing',ang.toFixed(2)+'deg');}
+  if(!reduce)requestAnimationFrame(step);
 }
 
 /* ---------- skills: constellation ---------- */
